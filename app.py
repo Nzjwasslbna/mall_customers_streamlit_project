@@ -371,15 +371,6 @@ def render_nav_section(title, items):
             st.session_state.current_page = page_name
             st.rerun()
 
-with st.sidebar:
-    st.markdown("""
-    <div class="sidebar-brand">
-      <span class="brand-mark">🛍️</span>
-      <span class="brand-name">Mall Insights</span>
-      <div class="brand-sub">UAS Machine Learning</div>
-    </div>
-    """, unsafe_allow_html=True)
-
     render_nav_section("PENGANTAR", intro_pages)
     st.markdown('<div class="nav-group-gap"></div>', unsafe_allow_html=True)
     render_nav_section("PENGOLAHAN & MODEL", model_pages)
