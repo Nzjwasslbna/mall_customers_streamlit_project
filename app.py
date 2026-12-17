@@ -341,7 +341,7 @@ intro_pages = [
     ("Eksplorasi Data (EDA)", "Eksplorasi Data (EDA)"),
 ]
 model_pages = [
-    ("Preprocessing", "☷  Preprocessing"),
+    ("Preprocessing", "Preprocessing"),
     ("Reduksi Dimensi (PCA)", "Reduksi Dimensi (PCA)"),
     ("Clustering K-Means", "Clustering K-Means"),
     ("Modelling & Evaluasi", "Modelling & Evaluasi"),
