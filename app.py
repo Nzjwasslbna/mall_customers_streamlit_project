@@ -64,38 +64,33 @@ section[data-testid="stSidebar"] > div {
 }
 section[data-testid="stSidebar"] div[data-testid="stButton"] {
     margin: 2px 0;
+}
 section[data-testid="stSidebar"] div[data-testid="stButton"] button {
     width: 100%;
     min-height: 38px;
-    justify-content: flex-start !important;
-    text-align: left !important;
+    justify-content: flex-start;
+    text-align: left;
     padding: 7px 12px;
     border: 1px solid transparent;
     border-radius: 9px;
     background: transparent;
-    color: #BFDFFF;
+    color: #CFCFCF;
     font-weight: 500;
     box-shadow: none;
 }
-
-section[data-testid="stSidebar"] div[data-testid="stButton"] button p {
-    text-align: left !important;
-    width: 100%;
-}
-
 section[data-testid="stSidebar"] div[data-testid="stButton"] button:hover {
-    background: #173451;
-    border-color: #3987C9;
+    background: #303030;
+    border-color: #414141;
     color: #FFFFFF;
 }
 section[data-testid="stSidebar"] div[data-testid="stButton"] button[kind="primary"] {
-    background: #174A78;
-    border-color: #55A9F5;
+    background: #393939;
+    border-color: #484848;
     color: #FFFFFF;
     font-weight: 700;
 }
 .nav-section-title {
-    color: #78BDF5;
+    color: #BDBDBD;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: .3px;
