@@ -62,6 +62,43 @@ section[data-testid="stSidebar"] {
 section[data-testid="stSidebar"] > div {
     padding-top: 1.5rem;
 }
+section[data-testid="stSidebar"] div[data-testid="stButton"] {
+    margin: 2px 0;
+}
+section[data-testid="stSidebar"] div[data-testid="stButton"] button {
+    width: 100%;
+    min-height: 38px;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #CFCFCF;
+    font-weight: 500;
+    box-shadow: none;
+}
+section[data-testid="stSidebar"] div[data-testid="stButton"] button:hover {
+    background: #303030;
+    border-color: #414141;
+    color: #FFFFFF;
+}
+section[data-testid="stSidebar"] div[data-testid="stButton"] button[kind="primary"] {
+    background: #393939;
+    border-color: #484848;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+.nav-section-title {
+    color: #BDBDBD;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    margin: 9px 0 7px 2px;
+}
+.nav-group-gap {
+    height: 13px;
+}
 .sidebar-brand {
     padding: 12px 12px 18px 12px;
     border-bottom: 1px solid #3A3A3A;
@@ -281,6 +318,39 @@ def get_numeric_data(data, features):
 # =========================================================
 # SIDEBAR DAN NAVIGASI
 # =========================================================
+intro_pages = [
+    ("Beranda", "⌂  Beranda"),
+    ("Tentang Dataset", "▤  Tentang Dataset"),
+    ("Eksplorasi Data (EDA)", "▥  Eksplorasi Data (EDA)"),
+]
+model_pages = [
+    ("Preprocessing", "☷  Preprocessing"),
+    ("Reduksi Dimensi (PCA)", "◎  Reduksi Dimensi (PCA)"),
+    ("Clustering K-Means", "✣  Clustering K-Means"),
+    ("Modelling & Evaluasi", "♧  Modelling & Evaluasi"),
+]
+end_pages = [
+    ("Kesimpulan & Saran", "✓  Kesimpulan & Saran"),
+]
+
+if "current_page" not in st.session_state:
+    st.session_state.current_page = "Beranda"
+
+def render_nav_section(title, items):
+    st.markdown(
+        f'<div class="nav-section-title">{title}</div>',
+        unsafe_allow_html=True,
+    )
+    for page_name, label in items:
+        if st.button(
+            label,
+            key=f"nav_{page_name}",
+            use_container_width=True,
+            type="primary" if st.session_state.current_page == page_name else "secondary",
+        ):
+            st.session_state.current_page = page_name
+            st.rerun()
+
 with st.sidebar:
     st.markdown("""
     <div class="sidebar-brand">
@@ -290,34 +360,11 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("**PENGANTAR**")
-    intro_pages = ["Beranda", "Tentang Dataset", "Eksplorasi Data (EDA)"]
-    st.markdown("**PENGOLAHAN & MODEL**")
-    model_pages = [
-        "Preprocessing",
-        "Reduksi Dimensi (PCA)",
-        "Clustering K-Means",
-        "Modelling & Evaluasi",
-    ]
-    st.markdown("**PENERAPAN**")
-    end_pages = ["Kesimpulan & Saran"]
-
-    all_pages = intro_pages + model_pages + end_pages
-    page = st.radio(
-        "Navigasi halaman",
-        all_pages,
-        format_func=lambda x: {
-            "Beranda": "⌂  Beranda",
-            "Tentang Dataset": "▤  Tentang Dataset",
-            "Eksplorasi Data (EDA)": "▥  Eksplorasi Data (EDA)",
-            "Preprocessing": "☷  Preprocessing",
-            "Reduksi Dimensi (PCA)": "◎  Reduksi Dimensi (PCA)",
-            "Clustering K-Means": "✣  Clustering K-Means",
-            "Modelling & Evaluasi": "♧  Modelling & Evaluasi",
-            "Kesimpulan & Saran": "✓  Kesimpulan & Saran",
-        }[x],
-        label_visibility="collapsed",
-    )
+    render_nav_section("PENGANTAR", intro_pages)
+    st.markdown('<div class="nav-group-gap"></div>', unsafe_allow_html=True)
+    render_nav_section("PENGOLAHAN & MODEL", model_pages)
+    st.markdown('<div class="nav-group-gap"></div>', unsafe_allow_html=True)
+    render_nav_section("PENERAPAN", end_pages)
 
     st.markdown("---")
     st.markdown("**TUGAS MACHINE LEARNING**")
@@ -325,10 +372,12 @@ with st.sidebar:
     st.markdown("**Disusun oleh**")
     st.caption("1. Fanya Rizqita Nasution (241011402811)")
     st.caption("2. Nazwa Salsabina (241011400841)")
-
+    
     st.markdown("---")
     st.markdown("**SUMBER DATA**")
     uploaded_file = st.file_uploader("Unggah file CSV (opsional)", type=["csv"])
+
+page = st.session_state.current_page
 
 # =========================================================
 # LOAD DATASET
