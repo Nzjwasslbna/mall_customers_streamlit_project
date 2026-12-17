@@ -64,20 +64,16 @@ section[data-testid="stSidebar"] > div {
 }
 /* Semua tombol navigasi rata kiri */
 section[data-testid="stSidebar"] .stButton {
-    width: 100%;
+    margin-top: -8px !important;
+    margin-bottom: -8px !important;
 }
 
 section[data-testid="stSidebar"] .stButton > button {
-    width: 100%;
-    display: flex !important;
-    justify-content: flex-start !important;
-    align-items: center !important;
-    text-align: left !important;
-    padding: 7px 12px !important;
-    min-height: 38px;
-    border-radius: 8px;
+    color: #D0D0D0 !important;
+    min-height: 32px !important;
+    padding: 4px 12px !important;
+    margin: 0 !important;
     background: transparent;
-    color: #BFDFFF;
     border: 1px solid transparent;
 }
 
@@ -97,16 +93,16 @@ section[data-testid="stSidebar"] .stButton > button p {
 
 /* Hover */
 section[data-testid="stSidebar"] .stButton > button:hover {
-    background: #173451;
+    background: #263D52;
     border-color: #3987C9;
-    color: white;
+    color: #FFFFFF !important;
 }
 
 /* Menu aktif */
 section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     background: #174A78;
     border-color: #55A9F5;
-    color: white;
+    color: #FFFFFF !important;
     font-weight: 700;
 }
 
@@ -340,18 +336,18 @@ def get_numeric_data(data, features):
 # SIDEBAR DAN NAVIGASI
 # =========================================================
 intro_pages = [
-    ("Beranda", "⌂  Beranda"),
-    ("Tentang Dataset", "▤  Tentang Dataset"),
-    ("Eksplorasi Data (EDA)", "▥  Eksplorasi Data (EDA)"),
+    ("Beranda", "Beranda"),
+    ("Tentang Dataset", "Tentang Dataset"),
+    ("Eksplorasi Data (EDA)", "Eksplorasi Data (EDA)"),
 ]
 model_pages = [
     ("Preprocessing", "☷  Preprocessing"),
-    ("Reduksi Dimensi (PCA)", "◎  Reduksi Dimensi (PCA)"),
-    ("Clustering K-Means", "✣  Clustering K-Means"),
-    ("Modelling & Evaluasi", "♧  Modelling & Evaluasi"),
+    ("Reduksi Dimensi (PCA)", "Reduksi Dimensi (PCA)"),
+    ("Clustering K-Means", "Clustering K-Means"),
+    ("Modelling & Evaluasi", "Modelling & Evaluasi"),
 ]
 end_pages = [
-    ("Kesimpulan & Saran", "✓  Kesimpulan & Saran"),
+    ("Kesimpulan & Saran", "Kesimpulan & Saran"),
 ]
 
 if "current_page" not in st.session_state:
