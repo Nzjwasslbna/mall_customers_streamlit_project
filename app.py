@@ -183,12 +183,6 @@ if menu == "Beranda":
     - Menampilkan profil setiap kelompok pelanggan sebagai bahan analisis.
     """)
 
-    st.markdown("### Identitas Kelompok")
-    st.info(
-        "Silakan ganti Nama Anggota 1, Nama Anggota 2, dan NIM pada bagian "
-        "sidebar di kode app.py sesuai identitas kelompok."
-    )
-
     st.markdown("### Preview Dataset")
     st.dataframe(df.head(10), use_container_width=True)
 
