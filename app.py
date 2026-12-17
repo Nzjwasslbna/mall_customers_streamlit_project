@@ -109,6 +109,7 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     color: white;
     font-weight: 700;
 }
+
 .nav-section-title {
     color: #BDBDBD;
     font-size: 13px;
@@ -370,6 +371,8 @@ def render_nav_section(title, items):
         ):
             st.session_state.current_page = page_name
             st.rerun()
+
+with st.sidebar:
 
     render_nav_section("PENGANTAR", intro_pages)
     st.markdown('<div class="nav-group-gap"></div>', unsafe_allow_html=True)
