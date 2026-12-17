@@ -25,13 +25,13 @@ st.set_page_config(
 )
 
 # Palet warna aplikasi
-PINK = "#E83E8C"
-PURPLE = "#8B3DCE"
+PINK = "#3987C9"
+PURPLE = "#55A9F5"
 DARK = "#171717"
 CARD = "#202020"
 MUTED = "#A7A7A7"
-PALETTE = ["#E83E8C", "#8B5CF6", "#38BDF8", "#F59E0B", "#34D399",
-           "#F472B6", "#A3E635", "#FB7185", "#22D3EE", "#C084FC"]
+PALETTE = ["#2563A6", "#55A9F5", "#38BDF8", "#174A78", "#7DD3FC",
+           "#60A5FA", "#0EA5E9", "#93C5FD", "#22D3EE", "#A5D8FF"]
 
 # =========================================================
 # CSS - TAMPILAN DARK MODERN
@@ -128,7 +128,7 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     align-items: center;
     justify-content: center;
     border-radius: 13px;
-    background: linear-gradient(135deg, #E83E8C, #8B3DCE);
+    background: linear-gradient(135deg, #174A78, #55A9F5);
     font-size: 22px;
     margin-right: 9px;
     vertical-align: middle;
@@ -149,8 +149,8 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 .hero {
     padding: 34px 38px;
     border-radius: 22px;
-    background: linear-gradient(112deg, #D92F7B 0%, #9B36B9 55%, #7136C7 100%);
-    box-shadow: 0 15px 45px rgba(125, 40, 150, 0.18);
+    background: linear-gradient(112deg, #123B60 0%, #2563A6 55%, #3987C9 100%);
+    box-shadow: 0 15px 45px rgba(37, 99, 166, 0.22);
     margin: 4px 0 28px 0;
 }
 .hero-kicker {
@@ -195,7 +195,7 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 .info-card {
     background: #202020;
     border: 1px solid #383838;
-    border-left: 5px solid #E83E8C;
+    border-left: 5px solid #3987C9;
     border-radius: 15px;
     padding: 17px 19px;
     min-height: 108px;
@@ -238,7 +238,7 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 div[data-testid="stMetric"] {
     background: #202020;
     border: 1px solid #383838;
-    border-left: 5px solid #E83E8C;
+    border-left: 5px solid #3987C9;
     border-radius: 15px;
     padding: 17px 19px;
 }
@@ -254,16 +254,16 @@ div[data-testid="stTabs"] button {
     color: #D4D4D4;
 }
 .stButton > button, .stDownloadButton > button {
-    border: 1px solid #E83E8C;
-    background: linear-gradient(100deg, #D92F7B, #8B3DCE);
+    border: 1px solid #3987C9;
+    background: linear-gradient(100deg, #174A78, #3987C9);
     color: white;
     border-radius: 10px;
     font-weight: 700;
 }
 .stButton > button:hover, .stDownloadButton > button:hover {
-    border-color: #F472B6;
+    border-color: #55A9F5;
     color: white;
-    background: linear-gradient(100deg, #E83E8C, #9B55DD);
+    background: linear-gradient(100deg, #2563A6, #55A9F5);
 }
 div[data-testid="stDataFrame"] {
     border: 1px solid #383838;
@@ -341,7 +341,7 @@ intro_pages = [
     ("Eksplorasi Data (EDA)", "Eksplorasi Data (EDA)"),
 ]
 model_pages = [
-    ("Preprocessing", "Preprocessing"),
+    ("Preprocessing", "☷  Preprocessing"),
     ("Reduksi Dimensi (PCA)", "Reduksi Dimensi (PCA)"),
     ("Clustering K-Means", "Clustering K-Means"),
     ("Modelling & Evaluasi", "Modelling & Evaluasi"),
@@ -554,7 +554,7 @@ elif page == "Eksplorasi Data (EDA)":
     with right:
         section_title("Korelasi Antar Fitur")
         fig, ax = plt.subplots(figsize=(6, 4))
-        sns.heatmap(valid.corr(), annot=True, cmap="rocket", fmt=".2f",
+        sns.heatmap(valid.corr(), annot=True, cmap="Blues", fmt=".2f",
                     linewidths=.6, linecolor="#333333", ax=ax,
                     cbar_kws={"shrink": .8})
         ax.set_title("Correlation Heatmap", color="white", fontweight="bold", pad=12)
