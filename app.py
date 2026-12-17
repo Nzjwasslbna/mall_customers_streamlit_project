@@ -62,31 +62,51 @@ section[data-testid="stSidebar"] {
 section[data-testid="stSidebar"] > div {
     padding-top: 1.5rem;
 }
-section[data-testid="stSidebar"] div[data-testid="stButton"] {
-    margin: 2px 0;
-}
-section[data-testid="stSidebar"] div[data-testid="stButton"] button {
+/* Semua tombol navigasi rata kiri */
+section[data-testid="stSidebar"] .stButton {
     width: 100%;
+}
+
+section[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: left !important;
+    padding: 7px 12px !important;
     min-height: 38px;
-    justify-content: flex-start;
-    text-align: left;
-    padding: 7px 12px;
-    border: 1px solid transparent;
-    border-radius: 9px;
+    border-radius: 8px;
     background: transparent;
-    color: #CFCFCF;
-    font-weight: 500;
-    box-shadow: none;
+    color: #BFDFFF;
+    border: 1px solid transparent;
 }
-section[data-testid="stSidebar"] div[data-testid="stButton"] button:hover {
-    background: #303030;
-    border-color: #414141;
-    color: #FFFFFF;
+
+/* Isi tombol dan tulisan rata kiri */
+section[data-testid="stSidebar"] .stButton > button > div {
+    width: 100%;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
 }
-section[data-testid="stSidebar"] div[data-testid="stButton"] button[kind="primary"] {
-    background: #393939;
-    border-color: #484848;
-    color: #FFFFFF;
+
+section[data-testid="stSidebar"] .stButton > button p {
+    width: 100%;
+    text-align: left !important;
+    margin: 0 !important;
+}
+
+/* Hover */
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background: #173451;
+    border-color: #3987C9;
+    color: white;
+}
+
+/* Menu aktif */
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+    background: #174A78;
+    border-color: #55A9F5;
+    color: white;
     font-weight: 700;
 }
 .nav-section-title {
